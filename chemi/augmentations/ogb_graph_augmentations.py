@@ -1,7 +1,7 @@
 from torch_geometric.transforms import BaseTransform
 import torch
 import numpy as np
-from chemi.params import graph_augmentation_params
+from chemi.params import ogb_graph_augmentation_params
 from ogb.utils.features import allowable_features
 
 
@@ -29,7 +29,7 @@ class OgbGraphAugmentation(BaseTransform):
     representing 'misc' or 'possible' values
     '''
 
-    def __init__(self, params: graph_augmentation_params):
+    def __init__(self, params: ogb_graph_augmentation_params):
         self.prob_mask_node_features = params.prob_mask_node_features
         self.mask_node_share = params.mask_node_share
         self.prob_mask_edge_features = params.prob_mask_edge_features
