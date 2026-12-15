@@ -61,7 +61,7 @@ class OgbGraphAugmentation(BaseTransform):
     
 
     def mask_edge_features(self, data):
-        n_edges = data.edge_attr.shape[0]
+        n_edges = data.edge_attr.shape[0] // 2
         n_edges_masked = round(n_edges * self.mask_edge_share)
 
         edges = torch.randperm(n_edges, device=data.edge_attr.device)[:n_edges_masked]
