@@ -39,8 +39,6 @@ class OgbGraphAugmentation(BaseTransform):
     def forward(self, data):
 
         data = data.clone()
-        data.x = data.x.float()
-        data.edge_attr = data.edge_attr.float()
 
         if self.prob_mask_node_features > 0 and np.random.uniform(0, 1) <= self.prob_mask_node_features:
             data = self.mask_node_features(data)
